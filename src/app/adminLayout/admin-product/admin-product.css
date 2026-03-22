@@ -1,0 +1,89 @@
+/* Container chính bọc ngoài */
+.body-typee {
+    margin: 0;
+    padding: 0;
+}
+
+.admin-product-container {
+    padding: 2rem;
+    width: 100%;
+    background-color: #f1f5f9;
+    min-height: 100vh;
+}
+
+/* Header trang quản lý */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.title-area h1 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0;
+}
+
+/* Table Card */
+.table-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* ÉP HIỂN THỊ NỘI DUNG DIALOG - QUAN TRỌNG NHẤT */
+:host ::ng-deep .p-dialog .p-dialog-content {
+    background: #ffffff !important;
+    color: #334155 !important;
+    padding: 1.5rem !important;
+    display: block !important; /* Đảm bảo nội dung không bị ẩn */
+    min-height: 100px; /* Tạo không gian tối thiểu */
+}
+
+/* Modal Styling cho Header */
+:host ::ng-deep .p-dialog-header {
+    background: #1e293b !important;
+    color: white !important;
+    padding: 1.5rem !important;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+:host ::ng-deep .p-dialog-header-close-icon {
+    color: white !important;
+}
+
+/* Định dạng các ô nhập liệu (Field) trong Dialog */
+.field {
+    margin-bottom: 1.5rem;
+}
+
+.field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #475569;
+}
+
+/* Định dạng bảng dữ liệu */
+:host ::ng-deep .p-datatable-thead > tr > th {
+    background: #1e293b !important;
+    color: #ffffff !important;
+    font-size: 13px;
+    padding: 15px;
+}
+
+.img-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.price-col {
+    color: #ef4444;
+    font-weight: 700;
+}

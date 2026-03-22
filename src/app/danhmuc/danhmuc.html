@@ -1,0 +1,38 @@
+
+   <div class="product_category">
+        <div class="danhMuc">
+           <div class="border_pr">
+              Danh mục
+            </div>
+            @for (p of (menus$ |async); track p.id ) {
+                <div  class="product_select"
+              >
+              <a (click)="onCategoryClick(p.name)" style="cursor: pointer;">               
+                <i class="fa-regular fa-hand-point-right"></i>
+                  <span class="category-name">{{p.name}}</span>
+              </a>
+            </div>
+              
+            }
+          
+        </div>
+        <div class="danhMuc price-type">
+          <div class="border_pr ">
+              Giá sản phẩm
+            </div>
+            <div class="product_select1">
+               <a >
+                  <i class="fa-regular fa-square"></i>
+                  Dưới <span>100000</span>đ
+              </a>
+              <a >
+                <i class="fa-regular fa-square"></i>
+                  <span>100000</span> đến <span>300000</span>đ
+              </a>
+              <a >
+                <i class="fa-regular fa-square"></i>
+                Trên <span>300000</span> đ
+              </a>
+            </div>
+        </div>
+    </div>

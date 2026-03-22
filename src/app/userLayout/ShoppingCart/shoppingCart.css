@@ -1,0 +1,129 @@
+.cart-type{
+    display: flex;
+    justify-content: center;
+    
+    background-color: #ececa9;
+    height: 100vh;
+}
+.cart-wrapper {
+    width: 90%;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    height: 60%;
+    margin-top: 10%;
+    
+}
+
+/* Header */
+.cart-header {
+    display: flex;
+    background-color: #f8f9fa;
+    padding: 15px 0;
+    font-weight: bold;
+    border-bottom: 2px solid #eee;
+}
+
+/* Body + Scroll */
+.cart-body {
+    height: 70%; /* Giới hạn chiều cao */
+    overflow-y: auto;  /* Hiện scroll dọc khi nhiều hàng */
+}
+
+/* Từng dòng sản phẩm */
+.cart-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+/* Định nghĩa độ rộng các cột (Thay thế colgroup) */
+.c-10 { width: 10%; }
+.c-40 { width: 40%; }
+.c-12 { width: 12%; }
+.c-14 {
+     width: 14%; 
+     display: flex;
+     justify-content: center;
+}
+
+.center { 
+    text-align: center; 
+}
+
+/* Chi tiết sản phẩm */
+.product_image {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.product_image img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* Bộ tăng giảm số lượng */
+.quanity {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: fit-content;
+}
+
+.quanity div {
+    padding: 0 10px;
+    cursor: pointer;
+    background: #eee;
+}
+
+.quanity input{
+    width: 40px;
+    border: none;
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+    text-align: center;
+}
+
+/* Icon xóa */
+.delete-icon {
+    color: red;
+    cursor: pointer;
+}
+.cart-body .cart-item:nth-child(even) {
+    background-color: #e2e2e2; /* Màu xám nhạt */
+}
+input[type=number] {
+  -moz-appearance: textfield; /* Firefox */
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none; /* Chrome, Safari, Edge */
+  margin: 0;
+}
+.total{
+    border-top: 1px solid rgb(148, 147, 147);
+    text-align: end;
+    padding-right: 5%;
+    font-weight: bold;
+    padding-top: 2%;
+}
+.pay{
+    display: flex;
+    justify-content: end;
+     padding-right: 4%;
+     padding-top: 1%;
+}
+.pay button{
+    width: 15%;
+    background-color: #86B98E;
+    border-radius: 15px;
+    height: 30px;
+    border: none;
+    box-shadow: 2px 2px 3px black;
+}

@@ -1,0 +1,23 @@
+<div class="container-fluid my-type">
+    <div class="login">
+        <div class="login_input">
+          <form class="login_form"  [formGroup]="loginForm">
+            <h3> 
+                Welcome !
+            </h3>
+            <div class="login_input1">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" placeholder="Tài khoản" formControlName="user">
+            </div>
+            <div class="login_input1">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" placeholder="Mật khẩu" formControlName="pass">
+            </div>
+            <p>Bạn chưa có tài khoản? <span style="font-weight: bold; cursor: pointer;">Đăng ký</span></p>
+            <button (click)="btnLogin()">
+              Đăng Nhập
+            </button>
+          </form>
+        </div>
+    </div>
+</div>

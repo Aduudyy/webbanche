@@ -1,0 +1,105 @@
+/* Tổng thể khối danh mục */
+.product_category {
+  background-color: #fdfdfd; /* Nền trắng hơi xám nhẹ cho sang */
+  border-radius: 8px;
+  padding: 20px;
+  width: 100%; /* Độ rộng tiêu chuẩn cho Sidebar */
+}
+
+/* Từng nhóm (Danh mục, Giá...) */
+.danhMuc {
+  margin-bottom: 30px;
+}
+
+
+
+/* Tiêu đề mục: DANH MỤC, GIÁ SẢN PHẨM */
+.border_pr {
+  font-family: 'Arial', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #2c5e2e; /* Màu xanh lá đậm của lá chè */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding-bottom: 12px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #a3c585; /* Đường gạch ngang màu xanh trà */
+  position: relative;
+}
+
+/* Danh sách các lựa chọn */
+.product_select {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+@media (max-width: 768px) {
+  /* Ẩn phần chữ */
+  .product_select .category-name {
+    display: none;
+  }
+  
+  /* Phóng to icon một chút trên mobile để dễ bấm */
+  .product_select i {
+    font-size: 20px;
+  }
+  
+  /* Căn giữa lại các icon nếu cần */
+  .product_select {
+    width: 100%;
+  }
+}
+.product_select1 {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  white-space: nowrap;
+}
+@media (max-width: 768px){
+  .price-type{
+    display: none;
+  }
+  .border_pr{
+    display: none;
+  }
+}
+
+/* Style cho từng dòng text/link */
+.product_select a {
+  text-decoration: none;
+  color: #444;
+  font-size: 14.5px;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  padding: 4px 0;
+}
+
+/* Icon (Bàn tay hoặc Ô vuông) */
+.product_select i {
+  margin-right: 12px;
+  font-size: 13px;
+  color: #6a9a5a; /* Màu icon xanh lá đồng bộ */
+  width: 15px;
+  text-align: center;
+}
+
+/* Hiệu ứng khi di chuột qua */
+.product_select a:hover {
+  color: #2c5e2e;
+  font-weight: 500;
+  transform: translateX(8px); /* Nhích sang phải tạo cảm giác linh động */
+}
+
+/* Highlight cho các con số giá tiền */
+.product_select span {
+  font-weight: 600;
+  margin: 0 3px;
+  color: #333;
+}
+
+/* Dòng cuối cùng của mỗi nhóm không bị dính vào nhóm sau */
+.danhMuc:last-child {
+  margin-bottom: 0;
+}

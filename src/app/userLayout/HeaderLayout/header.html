@@ -1,0 +1,35 @@
+<div class="container-fluid mytype">
+  <div class="header">
+    <div class="logo">
+      <img style="cursor: pointer;" routerLink="/user/home"  src="assets/images/image1.png" alt="">
+    </div>
+    <div class="function">
+      <ul>
+        <li routerLink="/user/home">Trang chủ</li>
+        <li routerLink="/user/about">Giới thiệu</li>
+      </ul>
+    </div>
+    <div class="user">
+      
+      <div routerLink="shoppingCart" class="shopping">
+          <img width="50px" src="assets/images/shopping-cart.png" alt="">
+           <div class="quanity" *ngIf="dbService.totalQuantity() > 0">
+  {{ dbService.totalQuantity() }}
+</div>
+      </div>
+      <div class="user_hover" tabindex="0" >
+          <img width="50px" src="assets/images/usser.png" alt="">
+          <div class="infomation">
+            <div class="infomation_user">
+              <i class="fa-regular fa-circle-user"></i>
+              <div (click)="btnProfile()" >Tài khoản</div>
+            </div>
+            <div class="infomation_user"  (click)="btnLogout()" style="cursor: pointer;">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+              <div >Đăng xuất</div>
+            </div>
+          </div>
+      </div>
+    </div>
+  </div>        
+</div>                    

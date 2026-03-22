@@ -1,0 +1,41 @@
+<section class="about-container">
+  <div class="about-hero">
+    <div class="hero-content">
+      <h1 class="fade-in">Tinh Hoa Chè Thái Nguyên</h1>
+      <p>Hành trình từ những đồi chè xanh mướt đến tách trà đậm vị tâm giao.</p>
+    </div>
+  </div>
+
+  <div class="about-story">
+    <div class="story-grid">
+      <div class="story-image">
+        <img src="assets/images/about-tea.jpg" alt="Đồi chè Thái Nguyên">
+        <div class="image-badge">Từ 1998</div>
+      </div>
+      <div class="story-text">
+        <h2 class="section-title">Câu Chuyện Của Chúng Tôi</h2>
+        <p>Sinh ra từ vùng đất danh trà Tân Cương - Thái Nguyên, chúng tôi bắt đầu hành trình với mong muốn mang chén trà "Tiền chát hậu ngọt" đi xa hơn. Không chỉ là một thức uống, đó là di sản văn hóa.</p>
+        <p>Mỗi sản phẩm đều là kết tinh của nắng, gió vùng cao và đôi bàn tay khéo léo của những nghệ nhân làm trà dày dặn kinh nghiệm.</p>
+        
+        <div class="value-cards">
+          @for (val of values; track val.title) {
+            <div class="v-card">
+              <i [class]="val.icon"></i>
+              <h4>{{ val.title }}</h4>
+              <p>{{ val.desc }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-banner">
+    @for (stat of stats; track stat.label) {
+      <div class="stat-item">
+        <h3>{{ stat.value }}</h3>
+        <p>{{ stat.label }}</p>
+      </div>
+    }
+  </div>
+</section>

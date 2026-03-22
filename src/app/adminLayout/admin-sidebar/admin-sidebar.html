@@ -1,0 +1,38 @@
+<div class="sidebar-wrapper">
+  <div class="sidebar-header">
+    <div class="logo-box">
+      <i class="pi pi-shield"></i>
+    </div>
+    <div class="header-text">
+      <span class="title">ADMIN</span>
+      <span class="subtitle">Chè Chín Hương</span>
+    </div>
+  </div>
+
+  <nav class="menu-list">
+    <div class="menu-label">CHÍNH</div>
+    
+    <a routerLink="/admin/product" routerLinkActive="active" class="menu-item">
+      <i class="pi pi-box"></i>
+      <span>Quản lý sản phẩm</span>
+    </a>
+
+    <a routerLink="/admin/donhang" routerLinkActive="active" class="menu-item">
+      <i class="pi pi-shopping-cart"></i>
+      <span>Quản lý đơn hàng</span>
+      <p-badge [value]="newOrdersCount()" severity="danger"></p-badge>
+    </a>
+
+    <a routerLink="/admin/users" routerLinkActive="active" class="menu-item">
+      <i class="pi pi-users"></i>
+      <span>Quản lý người dùng</span>
+    </a>
+
+    <div class="menu-label mt-4">HỆ THỐNG</div>
+    
+    <a routerLink="/user/home" class="menu-item exit-link">
+      <i class="pi pi-sign-out"></i>
+      <span>Thoát ra cửa hàng</span>
+    </a>
+  </nav>
+</div>

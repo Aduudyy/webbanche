@@ -1,0 +1,48 @@
+<div class="container-fluid min-vh-100 my-type">
+   <div class="search"
+        
+   >
+      <input  
+        type="text" placeholder="Tìm kiếm sản phẩm" [formControl]="searchName">
+    </div>
+  <div class="product">
+    <div class="product_pro">
+      <div class="pduct" *ngFor="let p of pService.displayData()">
+        <div class="images">
+          <img [src]="p.images || 'assets/images/placeholder.png'" alt="{{p.name}}">
+        </div>
+        <div class="product_info">
+           <div class="nameProduct">
+            <p>{{p.name}}</p>
+        </div>
+        <div class="priceProduct">
+            <p>{{formatPrice(p.price)}} đ</p>
+            <div class="product_button">
+              <button (click)="btnDatHang(p)">Đặt hàng</button>
+            </div>
+            
+        </div>
+        </div>
+       
+      </div>
+    </div>
+    
+  </div>
+  <div class="pagination-controls" style="display: flex; justify-content: center; gap: 15px; margin-top: 20px;">
+  
+  <button 
+    (click)="pService.prevPage()" [disabled]="pService.getCurrentPage() === 1"
+    class="btnNext">
+    <i class="fa-solid fa-arrow-left"></i>
+  </button>
+
+  <span class="page-number">Trang {{ pService.getCurrentPage() }}</span>
+
+  <button 
+ (click)="pService.nextPage()" [disabled]="!pService.hasMore()"
+    class="btnNext">
+    <i class="fa-solid fa-arrow-right"></i>
+  </button>
+
+</div>
+</div>

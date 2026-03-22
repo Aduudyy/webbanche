@@ -1,0 +1,71 @@
+:host {
+  display: block;
+  height: 100vh;
+  width: 280px;
+  background-color: #1e293b; /* Màu xanh đen slate hiện đại */
+  color: #f8fafc;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  position: fixed;
+}
+
+.sidebar-header {
+  padding: 30px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.logo-box {
+  background: #ff8a00;
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-box i { font-size: 22px; color: white; }
+
+.header-text .title { display: block; font-weight: 800; font-size: 16px; letter-spacing: 1px; }
+.header-text .subtitle { font-size: 11px; color: #94a3b8; }
+
+.menu-list { padding: 20px 15px; }
+
+.menu-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  margin: 15px 10px 10px;
+  letter-spacing: 1px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  color: #94a3b8;
+  text-decoration: none;
+  border-radius: 10px;
+  margin-bottom: 5px;
+  transition: all 0.2s ease;
+}
+
+.menu-item i { font-size: 18px; }
+
+.menu-item:hover {
+  background: rgba(255,255,255,0.05);
+  color: white;
+}
+
+.menu-item.active {
+  background: #ff8a00; /* Màu cam chủ đạo của bạn */
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 138, 0, 0.3);
+}
+
+.exit-link:hover {
+  color: #ef4444;
+}

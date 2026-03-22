@@ -1,0 +1,58 @@
+<div class="container-fluid cart-type">
+    <div class="cart-wrapper">   
+        <div class="cart-header">
+        <div class="c-10"></div>
+        <div class="c-40">Sản phẩm</div>
+        <div class="c-12">Đơn giá</div>
+        <div class="c-12">Số lượng</div>
+        <div class="c-12">Số tiền</div>
+        <div class="c-14">Thao tác</div>
+        </div>
+
+    <div class="cart-body" >
+       @for (item of cartList(); track item.id) {
+                <div class="cart-item">
+                    <div class="c-10 center">
+                        <input type="checkbox"
+                            [checked]="item.selected" 
+                            (change)="toggleSelect(item)"
+                        >
+                    </div>
+                    <div class="c-40 product_image">
+                        <img [src]="item.images || 'assets/images/placeholder.png'" alt="{{item.name}}">
+                        <div class="name">{{item.name}}</div>
+                    </div>
+                    <div class="c-12">{{formatPrice(item.price)}} <u>đ</u></div>
+                    <div class="c-12">
+                        <div class="quanity">
+                            <div (click)="quantityReduce(item)" class="quanity_reduce">-</div>
+                            <input type="number" [value]="item.quantity" readonly >
+                            <div (click)="quantityIncrease(item)" class="quanity_increase">+</div>
+                        </div>
+                    </div>
+                    <div class="c-12"> 
+                        {{ formatPrice(item.price * item.quantity) }}<u>đ</u>
+                    </div>
+                    <div class="c-14 center">
+                        <i class="fa-regular fa-trash-can delete-icon" (click)="removeItem(item.id)"></i>
+                    </div>
+                </div>
+            } @empty {
+                <div class="empty-msg" style="text-align: center; padding: 20px;">
+                    Giỏ hàng trống
+                </div>
+            }
+    </div>
+    <div class="total">
+        Tổng tiền: <span>{{ formatPrice(totalSelectedPrice()) }} </span> VND
+
+    </div>
+    <div class="pay">
+        <Button (click)="goToCheckout()">
+            Thanh Toán
+        </Button>
+    </div>
+
+    </div>
+    
+</div>

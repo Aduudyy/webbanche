@@ -1,0 +1,129 @@
+/* Màu sắc chủ đạo: Xanh Đen (Slate) & Cam (Orange) */
+:root {
+  --admin-bg: #f1f5f9;
+  --sidebar-color: #1e293b;
+  --primary-orange: #ea580c;
+}
+
+/* Container chính bao phủ nội dung admin */
+.admin-order-container, .admin-product-container {
+    padding: 2rem;
+    background-color: var(--admin-bg);
+    min-height: 100vh;
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Hiệu ứng mượt khi chuyển trang */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Card trắng chứa bảng */
+.table-card {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+/* Tiêu đề trang */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.title-area h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+}
+
+.title-area p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Tùy chỉnh Table PrimeNG */
+:host ::ng-deep .p-datatable-thead > tr > th {
+    background: #1e293b !important; /* Đồng bộ màu Sidebar */
+    color: #ffffff !important;
+    padding: 1rem;
+    font-size: 13px;
+    border: none;
+}
+
+:host ::ng-deep .p-datatable-tbody > tr > td {
+    padding: 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+/* Thông tin khách hàng trong cột */
+.flex-column small {
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+}
+
+/* Modal chi tiết đơn hàng */
+.order-detail {
+    padding: 0 10px;
+}
+
+.section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--sidebar-color);
+    background: #f8fafc;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border-left: 5px solid var(--primary-orange);
+    margin: 20px 0 15px;
+}
+
+/* Danh sách sản phẩm trong đơn */
+.product-item {
+    transition: background 0.2s;
+}
+
+.product-item:hover {
+    background: #fffaf0;
+}
+
+/* Nút bấm (Buttons) */
+:host ::ng-deep .p-button.p-button-text:hover {
+    background: rgba(234, 88, 12, 0.1);
+}
+/* Tùy chỉnh p-tag bo tròn và đậm màu */
+:host ::ng-deep .p-tag {
+    border-radius: 20px;
+    padding: 0.3rem 0.8rem;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+/* Đổ bóng cho Dialog (Modal) */
+:host ::ng-deep .p-dialog {
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+:host ::ng-deep .p-dialog-header {
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}
+.text-orange-600 {
+    color: #ea580c !important;
+    font-weight: bold;
+    display: block;
+    min-width: 80px;
+}
+
+/* Đảm bảo bảng không bị tràn làm mất cột cuối */
+:host ::ng-deep .p-datatable-wrapper {
+    overflow-x: auto;
+}

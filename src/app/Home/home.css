@@ -1,0 +1,119 @@
+*{
+    padding: 0;
+    margin: 0;
+    
+}
+.my-type{
+    background-color: #ececa9;
+    padding-bottom: 20px;
+    
+}
+.product{
+    padding: 30px;
+}
+.search{
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    /* margin-left: %; */
+    input{
+        width: 45%;
+        border-radius: 15px;
+        height: 40px;
+        color: black;
+        padding-left: 30px;
+        border: 0.5px solid rgb(150, 148, 148);
+    }
+}
+input:focus{
+    outline: none;
+    border: 0.5px solid rgb(150, 148, 148);
+
+}
+.product{   
+    padding: 20px;
+    width: 100%;
+    justify-content: center;
+    padding-left: 5%;  
+    padding-right: 5%;
+    
+}
+.product_pro{   
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(260px,1fr));
+    gap: 20px;
+    justify-content: center;
+}
+@media (max-width: 768px) {
+  .product_pro {
+    grid-template-columns: repeat(1, 1fr); /* Chia 3 cột */
+  }
+}
+.pduct{
+    background-color: white;
+    box-shadow: 1px 2px 2px rgb(97, 96, 96);
+    display: grid;
+    justify-content: center;
+    min-height: 260px;
+    border-radius: 15px;
+    height: 380px;
+}
+.images{
+    img{
+        width: 220px;
+        height: 260px;
+        
+        margin: 5px;
+    }
+  
+}
+
+.nameProduct{
+    font-size: 20px;
+    font-weight: bold;
+}
+.priceProduct{
+    display: flex;
+    flex-direction: column;
+    text-align: start;
+    color: red;
+    justify-content: center;
+    align-items: center;
+}
+.priceProduct p{
+    width: 100%;
+    
+}
+.product_button{
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        border-radius: 15px;
+        margin-bottom: 10px;
+        margin-top: 10px;
+    }
+.product_button button{
+    width: 80%;
+    border-radius: 10px;
+    border: none;
+    background: #86B98E;
+    height: 30px;
+    color: white;
+    box-shadow: 1px 1px 2px black;
+}
+.product_button button:hover{
+    background-color: #ececa9;
+    color: black;
+}
+.btnNext{
+    font: 15px;
+    padding: 5px;
+    background-color: #eeeeee;
+    border: none;
+}
+.btnNext:hover{
+    background: rgb(163, 163, 163);
+    color: white;
+}

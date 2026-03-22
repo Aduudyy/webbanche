@@ -1,0 +1,145 @@
+<div class="container-fluid profile-type">
+  
+  @if (!isLoading()) {
+    <div class="dashboard-container">
+      
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="avatar-circle">{{ user()?.name?.charAt(0) }}</div>
+          <h3>{{ user()?.name }}</h3>
+          <p class="user-phone"><i class="fas fa-phone-alt"></i> {{ user()?.phone }}</p>
+        </div>
+        
+        <nav class="sidebar-nav">
+          <a (click)="switchTab('profile')" [class.active]="activeTab === 'profile'" class="nav-item">
+            <i class="fas fa-user-circle"></i> Hồ sơ cá nhân
+          </a>
+          <a (click)="switchTab('orders')" [class.active]="activeTab === 'orders'" class="nav-item">
+            <i class="fas fa-shopping-bag"></i> Đơn hàng của tôi
+            @if (myOrders().length > 0) {
+              <span class="badge-count">{{ myOrders().length }}</span>
+            }
+          </a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        
+        @if (activeTab === 'profile') {
+          <div class="profile-section fade-in">
+            <div class="content-header">
+              <h2>Thông tin cá nhân</h2>
+              <p class="description">Quản lý thông tin hồ sơ để bảo mật tài khoản</p>
+            </div>
+
+            <div class="card-white shadow-sm">
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label>Họ và tên</label>
+                  <input type="text" [(ngModel)]="user().name" [readonly]="!isEditing()" [class.editable]="isEditing()">
+                </div>
+                
+                <div class="form-group full-width">
+                  <label>Email</label>
+                  <input type="email" [(ngModel)]="user().email" [readonly]="!isEditing()" [class.editable]="isEditing()">
+                </div>
+
+                <div class="form-group">
+                  <label>Số điện thoại (Cố định)</label>
+                  <input type="text" [value]="user().phone" readonly class="input-disabled">
+                </div>
+
+                <div class="form-group">
+                  <label>Địa chỉ nhận hàng</label>
+                  <input type="text" [(ngModel)]="user().address" [readonly]="!isEditing()" [class.editable]="isEditing()">
+                </div>
+              </div>
+
+              <div class="actions-bar">
+                @if (!isEditing()) {
+                  <button (click)="toggleEdit()" class="btn-primary">
+                    <i class="fas fa-edit"></i> Chỉnh sửa thông tin
+                  </button>
+                } @else {
+                  <div class="btn-group">
+                    <button (click)="onSave()" class="btn-success">Lưu thay đổi</button>
+                    <button (click)="toggleEdit()" class="btn-light">Hủy bỏ</button>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+
+        @if (activeTab === 'orders') {
+          <div class="orders-section fade-in">
+            <div class="content-header">
+              <h2>Lịch sử đơn hàng</h2>
+              <p class="description">Danh sách các sản phẩm bạn đã đặt mua</p>
+            </div>
+
+            <div class="orders-list">
+              @for (order of myOrders(); track order.id) {
+                <div class="order-item-card shadow-sm">
+                  
+                <button 
+                      *ngIf="order.status?.toString() !== '1'" 
+                      class="icon-delete-btn" 
+                      (click)="deleteOrder(order)" 
+                      title="Hủy & Xóa đơn hàng">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+
+                  <div class="order-main-info">
+                    <span class="order-code">Mã đơn: #{{ order.id.substring(0,8).toUpperCase() }}</span>
+                    <span class="order-time">
+                      <i class="far fa-clock"></i> {{ order.createdAt?.toDate() | date:'dd/MM/yyyy HH:mm' }}
+                    </span>
+                  </div>
+
+                  <div class="product-list">
+                    @for (p of order.products; track p.id) {
+                      <div class="product-row">
+                        <img [src]="p.images?.startsWith('data:image') ? p.images : 'assets/images/' + p.images" class="p-img">
+                        <div class="p-info">
+                          <div class="p-name">{{ p.name }}</div>
+                          <div class="p-detail">Số lượng: {{ p.quantity }} x {{ p.price | number }}đ</div>
+                        </div>
+                        <div class="p-subtotal">{{ (p.price * p.quantity) | number }}đ</div>
+                      </div>
+                    }
+                  </div>
+
+                  <div class="order-footer">
+                    <div class="status-box">
+                      Trạng thái: 
+                      <span class="status-tag" [attr.data-status]="order.status">
+                        {{ getStatusLabel(order.status) }}
+                      </span>
+                    </div>
+                    <div class="order-total">
+                      Tổng tiền: <span>{{ order.total | number }}đ</span>
+                    </div>
+                  </div>
+                </div>
+              } @empty {
+                <div class="no-data text-center p-5">
+                  <i class="fas fa-box-open fa-3x mb-3 text-light"></i>
+                  <p class="text-secondary">Bạn chưa có đơn hàng nào trong lịch sử.</p>
+                  <button class="btn-success mt-3" routerLink="/user/home">Mua sắm ngay</button>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+      </main>
+    </div>
+  } @else {
+    <div class="loading-full-screen">
+      <div class="spinner"></div>
+      <p>Đang tải dữ liệu tài khoản...</p>
+    </div>
+  }
+
+</div>

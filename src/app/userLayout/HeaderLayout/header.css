@@ -1,0 +1,113 @@
+
+*{
+    padding: 0;
+}
+.header{
+    width: 100%;
+    display: grid;
+    padding: 10px;
+    background-color: #86B98E;
+    grid-template-columns: 30% 50% 20%;
+}
+.logo{
+    width: 50px;
+    height: auto;
+    padding-left: 30px;
+}
+.function{
+    display: flex;
+    min-height: 8vh;
+    justify-content: center;
+    align-items: center;
+    ul{
+        margin: 0;
+        display: flex;
+        gap: 40px;
+        font-size: 24px;
+        li{
+            cursor: pointer;
+            text-decoration: none;
+            list-style: none;
+            font-family: initial;
+            color: rgb(255, 255, 255);
+        }
+        li:hover{
+            color: rgb(92, 92, 92);
+        }
+    }
+}
+.user{
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    padding-right: 30px;
+    gap: 30px;
+    div{
+        img{
+            width: 40px;
+        }
+    }
+}
+.shopping{
+    position: relative;
+}
+.quanity{
+    display: flex;
+    position: absolute;
+    top: 60%;
+    left: 60%;
+    width: 20px;
+    height: 20px;
+    background-color: red;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    color: white;
+}
+.Login a{
+    list-style: none;
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
+}
+.user{
+    position: relative;
+    cursor: pointer;
+
+}
+.infomation{
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0%;
+    width: 60%;
+    background-color: #86B98E;
+    border-radius: 5px;
+    box-shadow: 2px 2px 2px 2px black;
+    
+}
+
+.infomation_user{
+    display: flex;
+    gap: 15px;
+    font-size: 20px;
+    padding: 20px;
+}
+.infomation_user:hover{
+    background-color: #f1f1c6;
+    border-radius: 5px;
+}
+.infomation_user i{
+    display: flex;
+    font-size: 20px;
+    background-color: aliceblue;
+    border-radius: 20px;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center; 
+}
+.user_hover:focus .infomation,
+        .infomation:focus-within{
+        display: block;
+    }

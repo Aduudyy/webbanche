@@ -1,0 +1,91 @@
+<p-toast></p-toast>
+<div class="checkout-page">
+  <div class="container">
+    <div class="row g-4">
+      
+      <div class="col-lg-7">
+        <div class="checkout-card">
+          <div class="card-header-icon">
+            <i class="fas fa-truck-moving"></i>
+            <h2>Thông tin nhận hàng</h2>
+          </div>
+          
+          <div class="checkout-form">
+            <div class="input-group-custom">
+              <label>Họ và tên người nhận</label>
+              <div class="input-with-icon">
+                <i class="far fa-user"></i>
+                <input type="text" [(ngModel)]="customerInfo.fullName" placeholder="Nhập họ tên...">
+              </div>
+            </div>
+
+            <div class="input-group-custom">
+              <label>Số điện thoại (Cố định)</label>
+              <div class="input-with-icon readonly-box">
+                <i class="fas fa-phone-alt"></i>
+                <input type="text" [(ngModel)]="customerInfo.phone" readonly>
+                <span class="lock-tag"><i class="fas fa-lock"></i></span>
+              </div>
+            </div>
+
+            <div class="input-group-custom">
+              <label>Địa chỉ giao hàng chi tiết</label>
+              <div class="input-with-icon">
+                <i class="fas fa-map-marker-alt"></i>
+                <textarea [(ngModel)]="customerInfo.address" placeholder="Số nhà, tên đường, xã/phường..."></textarea>
+              </div>
+            </div>
+
+            <div class="input-group-custom">
+              <label>Ghi chú đơn hàng</label>
+              <div class="input-with-icon">
+                <i class="far fa-sticky-note"></i>
+                <textarea [(ngModel)]="customerInfo.note" placeholder="Lời nhắn cho shipper..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="summary-card">
+          <h3>Tóm tắt đơn hàng</h3>
+          
+          <div class="order-items">
+            @for (item of items(); track item.id) {
+              <div class="item-row">
+                <div class="item-info">
+                  <span class="item-name">{{ item.name }}</span>
+                  <span class="item-qty">x{{ item.quantity }}</span>
+                </div>
+                <div class="item-price">{{ (item.price * item.quantity).toLocaleString() }}đ</div>
+              </div>
+            }
+          </div>
+
+          <div class="price-details">
+            <div class="price-row">
+              <span>Tạm tính</span>
+              <span>{{ totalPrice().toLocaleString() }}đ</span>
+            </div>
+            <div class="price-row">
+              <span>Phí vận chuyển</span>
+              <span class="free-shipping">Miễn phí</span>
+            </div>
+            <hr>
+            <div class="total-row">
+              <span>Tổng thanh toán</span>
+              <span class="final-price">{{ totalPrice().toLocaleString() }}đ</span>
+            </div>
+          </div>
+
+          <button class="btn-checkout" (click)="confirmOrder()" [disabled]="!customerInfo.fullName || !customerInfo.address">
+            XÁC NHẬN ĐẶT HÀNG
+          </button>
+          <p class="safe-checkout"><i class="fas fa-shield-alt"></i> Thanh toán an toàn và bảo mật</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

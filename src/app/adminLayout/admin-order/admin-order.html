@@ -1,0 +1,151 @@
+<div class="admin-order-container p-4">
+  <div class="page-header mb-4 flex justify-content-between align-items-center">
+    <div class="title-area">
+      <h1 class="text-3xl font-bold text-slate-800 m-0">Quản lý đơn hàng</h1>
+      <p class="text-slate-500 m-0">Theo dõi, duyệt và cập nhật trạng thái đơn hàng từ khách hàng</p>
+    </div>
+    <p-button icon="pi pi-refresh" label="Làm mới" [text]="true" (click)="refreshOrders()"></p-button>
+  </div>
+
+  <div class="table-card shadow-sm border-round bg-white overflow-hidden">
+    <p-table [value]="orders()" 
+             [paginator]="true" 
+             [rows]="10" 
+             [rowsPerPageOptions]="[10, 20, 50]"
+             styleClass="p-datatable-gridlines p-datatable-sm"
+             responsiveLayout="scroll"
+             [globalFilterFields]="['fullName', 'phone', 'id']">
+      
+      <ng-template pTemplate="header">
+        <tr class="bg-slate-50">
+          <th style="width: 120px" class="text-center">Mã đơn</th>
+          <th>Khách hàng</th>
+          <th style="width: 150px">Số điện thoại</th>
+          <th style="width: 180px">Ngày đặt</th>
+          <th style="width: 140px" class="text-right">Tổng tiền</th>
+          <th style="width: 160px" class="text-center">Trạng thái</th>
+          <th style="width: 180px" class="text-center">Thao tác</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-order>
+        <tr [ngClass]="{'bg-red-50': order.status === '3'}">
+          <td class="font-bold text-center text-blue-600">
+            #{{ order.id.substring(0,8).toUpperCase() }}
+          </td>
+          <td>
+            <span class="font-bold text-slate-700">{{ order.fullName }}</span>
+          </td>
+          <td>
+            <div class="flex align-items-center">
+              <i class="pi pi-phone text-slate-400 mr-2 text-xs"></i>
+              <span>{{ order.phone }}</span>
+            </div>
+          </td>
+          <td class="text-slate-600">
+            {{ order.createdAt?.toDate() | date:'dd/MM/yyyy HH:mm' }}
+          </td>
+          <td class="font-bold text-orange-600 text-right">
+            {{ order.total | number }}đ
+          </td>
+          <td class="text-center">
+            <p-tag [value]="getStatusLabel(order.status)" 
+                   [severity]="getStatusSeverity(order.status)"
+                   styleClass="px-3 py-1"></p-tag>
+          </td>
+         <td class="text-center px-0">
+            <p-button icon="pi pi-eye" [rounded]="true" [text]="true" severity="info" 
+              (click)="viewDetail(order)" pTooltip="Xem chi tiết"></p-button>
+  
+            <p-button *ngIf="order.status == '0' || order.status == 0 || order.status === 'pending'" 
+              icon="pi pi-check-circle" 
+              [rounded]="true" 
+              [text]="true" 
+              severity="success" 
+              (click)="confirmOrder(order)" 
+              pTooltip="Duyệt đơn & Giao hàng">
+            </p-button>
+
+            <p-button *ngIf="order.status == '1'" 
+              icon="pi pi-verified" [rounded]="true" [text]="true" severity="help" 
+              (click)="completeOrder(order)" pTooltip="Xác nhận giao xong"></p-button>
+  
+            <p-button *ngIf="order.status != '2' && order.status != '3'" 
+              icon="pi pi-times-circle" [rounded]="true" [text]="true" severity="danger" 
+              (click)="cancelOrder(order)" pTooltip="Hủy đơn hàng"></p-button>
+</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+
+<p-dialog [(visible)]="orderDialog" 
+          [header]="'Chi tiết đơn hàng ' + (selectedOrder?.id?.substring(0,8) | uppercase)" 
+          [modal]="true" 
+          [style]="{width: '650px'}" 
+          styleClass="p-fluid"
+          appendTo="body">
+  <ng-template pTemplate="content">
+    @if (selectedOrder) {
+      <div class="order-detail-content px-2">
+        
+        <div class="bg-slate-50 p-3 border-round mb-4 border-1 border-slate-200">
+          <h3 class="text-lg font-bold mb-3 border-bottom-1 border-slate-200 pb-2">
+            <i class="pi pi-id-card mr-2 text-blue-500"></i>Thông tin khách hàng
+          </h3>
+          <div class="grid">
+            <div class="col-6 mb-2"><strong>Khách hàng:</strong> {{ selectedOrder.fullName }}</div>
+            <div class="col-6 mb-2"><strong>Số điện thoại:</strong> {{ selectedOrder.phone }}</div>
+            <div class="col-12 mb-2"><strong>Địa chỉ:</strong> {{ selectedOrder.address }}</div>
+            <div class="col-12"><strong>Ghi chú:</strong> 
+              <span class="text-slate-500 italic">{{ selectedOrder.note || 'Không có ghi chú' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="text-lg font-bold mb-3">
+          <i class="pi pi-box mr-2 text-orange-500"></i>Sản phẩm đã đặt
+        </h3>
+        <div class="product-list border-1 border-slate-100 border-round overflow-hidden">
+          @for (product of selectedOrder.products; track product.id) {
+            <div class="flex align-items-center justify-content-between p-3 border-bottom-1 border-slate-100 bg-white last:border-none">
+              <div class="flex align-items-center">
+                <img width="100px" [src]="product.images?.startsWith('data:image') ? product.images : 'assets/images/' + product.images" 
+                     class="w-3rem h-3rem border-round shadow-1 mr-3 object-cover">
+                
+                <div class="flex flex-column">
+                  <span class="font-bold text-slate-800">{{ product.name }}</span>
+                  <small class="text-slate-500">Đơn giá: {{ product.price | number }}đ</small>
+                </div>
+              </div>
+              
+              <div class="text-right">
+                <div class="font-bold text-blue-600">x{{ product.quantity }}</div>
+                <div class="text-sm font-semibold">{{ product.price * product.quantity | number }}đ</div>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="mt-4 flex justify-content-between align-items-center p-3 bg-slate-800 text-white border-round shadow-2">
+          <div>
+             <span class="text-sm opacity-70">Trạng thái:</span>
+             <div class="font-bold">{{ getStatusLabel(selectedOrder.status) }}</div>
+          </div>
+          <div class="text-right">
+            <div class="text-sm opacity-70">Tổng thanh toán:</div>
+            <div class="text-2xl font-bold">{{ selectedOrder.total | number }}đ</div>
+          </div>
+        </div>
+      </div>
+    }
+  </ng-template>
+  
+  <ng-template pTemplate="footer">
+    <p-button label="Đóng cửa sổ" icon="pi pi-times" [text]="true" (click)="orderDialog = false"></p-button>
+  </ng-template>
+</p-dialog>
+
+<p-confirmDialog [style]="{width: '450px'}" appendTo="body"></p-confirmDialog>
+<p-toast></p-toast>

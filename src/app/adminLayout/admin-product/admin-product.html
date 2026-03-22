@@ -1,0 +1,78 @@
+<div class="container-fluid p-4">
+  <div class="flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-800">Quản lý kho hàng</h1>
+      <p class="text-slate-500">Danh sách sản phẩm chè</p>
+    </div>
+    <p-button label="Thêm mới" icon="pi pi-plus" severity="success" (click)="openNew()"></p-button>
+  </div>
+
+  <div class="card shadow-sm border-round bg-white">
+    <p-table [value]="dbService.getAllLocal()" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width: 100px">Ảnh</th>
+          <th>Tên sản phẩm</th>
+          <th>Giá</th>
+          <th>Xuất xứ</th>
+          <th class="text-center">Thao tác</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-product>
+        <tr>
+          <td>
+            <img width="100px" [src]="product.images || 'assets/images/placeholder.png'" class="w-4rem h-4rem border-round shadow-1" style="object-fit: cover;">
+          </td>
+          <td class="font-bold">{{ product.name }}</td>
+          <td class="text-red-600 font-bold">{{ product.price | number }}đ</td>
+          <td><p-tag [value]="product.origin" severity="info"></p-tag></td>
+          <td class="text-center">
+            <p-button icon="pi pi-pencil" [text]="true" [rounded]="true" (click)="editProduct(product)"></p-button>
+            <p-button icon="pi pi-trash" [text]="true" [rounded]="true" severity="danger" (click)="deleteProduct(product)"></p-button>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+
+<p-dialog [(visible)]="productDialog" [header]="selectedProduct.id ? 'Sửa' : 'Thêm'" [modal]="true" [style]="{width: '550px'}" styleClass="p-fluid" [appendTo]="'body'">
+  <ng-template pTemplate="content">
+    <div class="field mb-3">
+      <label class="font-bold">Tên sản phẩm</label>
+      <input type="text" pInputText [(ngModel)]="selectedProduct.name" />
+    </div>
+
+    <div class="formgrid grid">
+      <div class="field col">
+        <label class="font-bold">Giá (VNĐ)</label>
+        <p-inputNumber [(ngModel)]="selectedProduct.price"></p-inputNumber>
+      </div>
+      <div class="field col">
+        <label class="font-bold">Xuất xứ</label>
+        <input type="text" pInputText [(ngModel)]="selectedProduct.origin" />
+      </div>
+    </div>
+
+    <div class="field mb-3">
+      <label class="font-bold">Thành phần / Bảo quản</label>
+      <input type="text" pInputText [(ngModel)]="selectedProduct.ingridient" />
+    </div>
+
+    <div class="field mb-3">
+      <label class="font-bold">Hình ảnh</label>
+      <input type="file" (change)="onFileSelected($event)" accept="image/*" class="mb-2">
+      <div class="preview border-1 border-300 border-round flex justify-content-center bg-slate-50" style="height: 150px;">
+        <img *ngIf="previewImage" [src]="previewImage" class="h-full">
+        <i *ngIf="!previewImage" class="pi pi-image text-4xl self-center text-300"></i>
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-template pTemplate="footer">
+    <p-button label="Hủy" icon="pi pi-times" [text]="true" (click)="hideDialog()"></p-button>
+    <p-button label="Lưu" icon="pi pi-check" (click)="saveProduct()" [loading]="isUploading"></p-button>
+  </ng-template>
+</p-dialog>
+
+<p-confirmDialog [style]="{width: '450px'}" [appendTo]="'body'"></p-confirmDialog>
